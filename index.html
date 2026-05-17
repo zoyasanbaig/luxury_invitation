@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  height:100vh;
+  overflow:auto; /* FIX SCROLL ISSUE */
+  background: linear-gradient(-45deg,#120a07,#2a1811,#3b2416,#0e0705);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* GLOW */
+.glow{
+  position:fixed;
+  width:300px;
+  height:300px;
+  background:radial-gradient(circle,rgba(255,220,140,0.25),transparent);
+  top:20%;
+  left:10%;
+  filter:blur(40px);
+  animation:floatGlow 8s ease-in-out infinite;
+  z-index:0;
+}
+
+@keyframes floatGlow{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(30px,40px);}
+  100%{transform:translate(0,0);}
+}
+
+/* FADE SCREEN */
+.fade-screen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  z-index:999;
+  animation:fadeOut 2s ease forwards;
+}
+
+@keyframes fadeOut{
+  0%{opacity:1;}
+  100%{opacity:0;visibility:hidden;}
+}
+
+/* PAGE SYSTEM */
+.page{
+  width:100%;
+  min-height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  position:relative;
+  padding:20px;
+}
+
+.active{display:flex;}
+
+/* MOON */
+.moon{
+  position:absolute;
+  top:60px;
+  right:60px;
+  width:100px;
+  height:100px;
+  background:#ffe7b0;
+  border-radius:50%;
+  box-shadow:0 0 90px rgba(255,220,140,0.9);
+  animation:moonFloat 6s ease-in-out infinite;
+  z-index:1;
+}
+
+@keyframes moonFloat{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
+
+/* STAR */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:#fff6e0;
+  border-radius:50%;
+  animation:twinkle 2s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:0.2; transform:scale(1);}
+  50%{opacity:1; transform:scale(1.8);}
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.65);
+  padding:25px;
+  border-radius:25px;
+  text-align:center;
+  width:290px;
+  backdrop-filter:blur(15px);
+  cursor:pointer;
+  z-index:2;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:10px;
+  padding:10px 18px;
+  border:none;
+  border-radius:30px;
+  background:#3b2416;
+  color:white;
+}
+
+/* PAGE 2 FIX (IMPORTANT) */
+.reception{
+  background: radial-gradient(circle at top,#2a1811,#0f0705);
+  color:white;
+  overflow-y:auto;
+}
+
+/* GLASS BOX */
+.list{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  padding:25px;
+  border-radius:25px;
+  text-align:center;
+  width:300px;
+  max-height:90vh;
+  overflow-y:auto;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* TEXT */
+.list h2{
+  font-family:'Cormorant+Garamond',serif;
+  margin:15px 0 10px;
+  color:#ffe7c2;
+}
+
+.list p{
+  font-size:12px;
+  color:#f3e2c8;
+  line-height:1.5;
+}
+
+/* FAMILY */
+.name{
+  margin:8px 0;
+  font-size:15px;
+}
+
+.role{
+  font-size:11px;
+  color:#d8c3a5;
+}
+
+/* BACK */
+.back{
+  margin-top:15px;
+  padding:10px 15px;
+  background:#ffe7b0;
+  border:none;
+  border-radius:20px;
+  color:#000;
+}
+
+/* QR */
+#qr{
+  display:flex;
+  justify-content:center;
+  margin-top:10px;
+}
+
+/* MOBILE */
+@media(max-width:480px){
+  .card,.list{width:270px;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="fade-screen"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+
+  <div class="moon"></div>
+
+  <div class="card" onclick="openPage2()">
+
+    <h2>Wedding Invitation</h2>
+    <p>Tap to Open</p>
+
+    <h3>Sardar Awais Baig</h3>
+    <h3>Weds</h3>
+    <h3>Beenish</h3>
+
+  </div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page reception" id="page2">
+
+  <div class="list">
+
+    <h2>Warm Welcome</h2>
+
+    <p>
+      With blessings of Allah Almighty, we warmly invite you to our wedding ceremony.
+      Your presence will make this day unforgettable.
+    </p>
+
+    <!-- COUNTDOWN -->
+    <h2>Countdown</h2>
+    <div id="countdown"></div>
+
+    <!-- RSVP -->
+    <h2>RSVP</h2>
+
+    <button class="btn" onclick="rsvpYes()">✔ Yes</button>
+    <button class="btn" onclick="rsvpNo()">✖ No</button>
+
+    <p id="rsvpMsg"></p>
+
+    <!-- FAMILY -->
+    <h2>Groom Family</h2>
+
+    <div class="name">Mr. Rafique Baig <div class="role">Father</div></div>
+    <div class="name">Mr. Nasir Baig <div class="role">Brother</div></div>
+    <div class="name">Mr. Yasir Baig <div class="role">Brother</div></div>
+    <div class="name">Mr. Tariq Baig <div class="role">Brother</div></div>
+    <div class="name">Mr. Saqib Baig <div class="role">Brother</div></div>
+
+    <!-- QR -->
+    <h2>QR Invite</h2>
+    <div id="qr"></div>
+
+    <button class="back" onclick="goBack()">← Back</button>
+
+  </div>
+
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+function openPage2(){
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+
+function goBack(){
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page1").classList.add("active");
+}
+
+/* COUNTDOWN */
+const weddingDate = new Date("June 8, 2026 18:00:00").getTime();
+
+setInterval(()=>{
+  let now = new Date().getTime();
+  let diff = weddingDate - now;
+
+  let d = Math.floor(diff/(1000*60*60*24));
+  let h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  let m = Math.floor((diff%(1000*60*60))/(1000*60));
+  let s = Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("countdown").innerHTML =
+  `${d}d : ${h}h : ${m}m : ${s}s`;
+
+},1000);
+
+/* RSVP */
+function rsvpYes(){
+  document.getElementById("rsvpMsg").innerHTML="Thank you 💖";
+}
+
+function rsvpNo(){
+  document.getElementById("rsvpMsg").innerHTML="We will miss you 💔";
+}
+
+/* QR CODE */
+new QRCode(document.getElementById("qr"), {
+  text: window.location.href,
+  width: 120,
+  height: 120,
+  colorDark: "#ffffff",
+  colorLight: "transparent"
+});
+
+/* STARS */
+for(let i=0;i<60;i++){
+  let s=document.createElement("div");
+  s.classList.add("star");
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  document.body.appendChild(s);
+}
+
+</script>
+
+</body>
+</html>
